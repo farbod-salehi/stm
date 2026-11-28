@@ -242,5 +242,64 @@ namespace STM.Domain.Exceptions
             public const string DeletedByIsRequired = "Proposal.Delete.DeletedByIsRequired";
 
         }
+
+        public static class Session
+        {
+            public const string ConsultantIdIsRequired = "Session.ConsultantId.IsRequired";
+
+            public const string ProposalIdIsRequired = "Session.ProposalId.IsRequired";
+
+            public const string TitleIsRequired = "Session.Title.IsRequired";
+
+            public const string TitleIsTooLong = "Session.Title.IsTooLong";
+
+            public const string DescriptionIsTooLong = "Session.Description.IsTooLong";
+
+            public const string TimeRangeIsInvalid = "Session.TimeRange.IsInvalid";
+
+            public const string StartTimeIsInvalid = "Session.StartTime.IsInvalid";
+
+            public const string EndTimeIsInvalid = "Session.EndTime.IsInvalid";
+
+            public const string MeetingUrlIsRequired = "Session.MeetingUrl.IsRequired";
+
+            public const string MeetingUrlMustBeEmpty = "Session.MeetingUrl.MustBeEmpty";
+
+            public const string MeetingUrlIsInvalid = "Session.MeetingUrl.IsInvalid";
+
+            public const string MeetingUrlIsTooLong = "Session.MeetingUrl.IsTooLong";
+
+            public const string LocationIsRequired = "Session.Location.IsRequired";
+
+            public const string LocationIsTooLong = "Session.Location.IsTooLong";
+
+            public const string LocationMustBeEmpty = "Session.Location.MustBeEmpty";
+
+            public const string ExternalEventIdIsTooLong = "Session.ExternalEventId.IsTooLong";
+
+            public const string ReminderJobIdIsTooLong = "Session.ReminderJobId.IsTooLong";
+
+            public const string SessionModeCannotBeChangedAfterCreation = "Session.IsOnline.CannotBeChanged";
+
+            public const string OnlyScheduledSessionCanBeUpdated = "Session.Update.IsNotInScheduledStatus";
+
+            public const string CannotUpdateDeletedSession = "Session.Update.IsDeleted";
+
+            public const string OnlyScheduledSessionCanBeCompleted = "Session.MarkAsCompleted.IsNotInScheduledStatus";
+
+            public const string CannotMarkAsCompletedDeletedSession = "Session.MarkAsCompleted.IsDeleted";
+
+            public const string OnlyScheduledSessionCanBeCancelled = "Session.MarkAsCancelled.IsNotInScheduledStatus";
+
+            public const string CannotMarkAsCancelledDeletedSession = "Session.MarkAsCancelled.IsDeleted";
+
+            public const string IsAlreadyDeleted = "Session.Delete.IsAlreadyDeleted";
+
+            public const string OnlyScheduledSessionCanBeDeleted = "Session.Delete.IsNotInScheduledStatus";
+
+            public const string DeletedByIsRequired = "Session.Delete.DeletedByIsRequired";
+
+
+        }
     }
 }
