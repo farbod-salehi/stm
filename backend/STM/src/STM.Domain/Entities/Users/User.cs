@@ -1,4 +1,5 @@
-﻿using STM.Domain.Entities.Clients;
+﻿using STM.Domain.Entities.ClientEngagement;
+using STM.Domain.Entities.Clients;
 using STM.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
@@ -224,6 +225,8 @@ namespace STM.Domain.Entities.Users
 
         private readonly List<UserLoginAttempt> _userLoginAttempts = [];
 
+        private readonly List<Session> _sessions = [];
+
         public Tenant Tenant { get; private set; } = default!;
 
         public UserSettings UserSettings { get; private set; } = default!;
@@ -231,6 +234,8 @@ namespace STM.Domain.Entities.Users
         public IReadOnlyCollection<ClientNote> ClientNotes => _clientNotes;
 
         public IReadOnlyCollection<UserLoginAttempt> UserLoginAttempts => _userLoginAttempts;
+
+        public IReadOnlyCollection<Session> Sessions => _sessions;
 
     }
 }

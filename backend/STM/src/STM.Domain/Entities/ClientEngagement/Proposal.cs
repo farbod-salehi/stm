@@ -257,8 +257,12 @@ namespace STM.Domain.Entities.ClientEngagement
 
         /* Navigtion properties */
 
+        private readonly List<Session> _sessions = [];
+
         public Package Package { get; private set; } = default!;
 
         public Client Client { get; private set; } = default!;
+
+        public IReadOnlyCollection<Session> Sessions => _sessions;
     }
 }
