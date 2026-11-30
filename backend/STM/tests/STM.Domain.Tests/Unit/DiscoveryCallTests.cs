@@ -671,8 +671,8 @@ namespace STM.Domain.Tests.Unit
 
         public static TheoryData<DateTimeOffset> InvalidScheduledAt => 
             [
-                DateTimeOffset.UtcNow,
-                DateTimeOffset.UtcNow.AddDays(-3)
+                new DateTimeOffset(2026, 1, 1, 10, 0, 1, TimeSpan.Zero),
+                new DateTimeOffset(2026, 1, 1, 10, 0, 0, TimeSpan.Zero)
             ];
 
         public static TheoryData<int> InvalidDurationMinutes => [0, -5, -100];
