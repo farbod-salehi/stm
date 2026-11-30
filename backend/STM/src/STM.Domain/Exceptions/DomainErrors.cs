@@ -301,5 +301,26 @@ namespace STM.Domain.Exceptions
 
 
         }
+
+        public static class SessionMaterial
+        {
+            public const string SessionIdIsRequired = "SessionMaterial.SessionId.IsRequired";
+
+            public const string TitleIsRequired = "SessionMaterial.Title.IsRequired";
+
+            public const string TitleIsTooLong = "SessionMaterial.Title.IsTooLong";
+
+            public const string DescriptionIsTooLong = "SessionMaterial.Description.IsTooLong";
+
+            public const string FileUrlIsRequired = "SessionMaterial.FileUrl.IsRequired";
+
+            public const string FileUrlIsTooLong = "SessionMaterial.FileUrl.IsTooLong";
+
+            public const string FileTypeIsInvalid = "SessionMaterial.FileType.IsInvalid";
+
+            public const string UploadedByIsRequired = "SessionMaterial.UploadedBy.IsRequired";
+
+            public const string UpdatedByIsRequired = "SessionMaterial.UpdatedBy.IsRequired";
+        }
     }
 }
