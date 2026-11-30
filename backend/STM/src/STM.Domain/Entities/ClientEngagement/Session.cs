@@ -187,7 +187,6 @@ namespace STM.Domain.Entities.ClientEngagement
             Location = string.IsNullOrWhiteSpace(location) ? null : location.Trim();
         }
 
-
         private static List<DomainError> ValidateConsultantId(Guid consultantId)
         {
             List<DomainError> errors = [];
