@@ -338,9 +338,13 @@ namespace STM.Domain.Entities.ClientEngagement
 
         /* Navigtion properties */
 
+        private readonly List<SessionMaterial> _sessionMaterials = [];
+
         public Users.User Consultant { get; private set; } = default!;
 
         public Proposal Proposal { get; private set; } = default!;
+
+        public IReadOnlyCollection<SessionMaterial> SessionMaterials => _sessionMaterials;
 
     }
 }
