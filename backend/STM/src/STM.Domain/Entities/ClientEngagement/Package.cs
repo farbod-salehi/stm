@@ -1,9 +1,5 @@
-﻿using STM.Domain.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Xml.Linq;
-using static STM.Domain.Exceptions.DomainErrors;
+﻿using STM.Domain.Entities.ClientEngagement.Onboarding;
+using STM.Domain.Exceptions;
 
 namespace STM.Domain.Entities.ClientEngagement
 {
@@ -170,10 +166,14 @@ namespace STM.Domain.Entities.ClientEngagement
 
         private readonly List<Proposal> _proposals = [];
 
+        private readonly List<OnboardingTaskTemplate> _onboardingTaskTemplates = [];
+
         public Tenant Tenant { get; private set; } = default!;
 
         public Users.User? DeletedByUser { get; private set; }
 
         public IReadOnlyCollection<Proposal> Proposals => _proposals;
+
+        public IReadOnlyCollection<OnboardingTaskTemplate> OnboardingTaskTemplates => _onboardingTaskTemplates;
     }
 }

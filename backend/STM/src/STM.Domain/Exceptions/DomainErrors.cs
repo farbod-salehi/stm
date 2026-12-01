@@ -322,5 +322,26 @@ namespace STM.Domain.Exceptions
 
             public const string UpdatedByIsRequired = "SessionMaterial.UpdatedBy.IsRequired";
         }
+
+        public static class OnboardingTaskTemplate
+        {
+            public const string ConsultantIdIsRequired = "OnboardingTaskTemplate.ConsultantId.IsRequired";
+
+            public const string PackageIdIsInvalid = "OnboardingTaskTemplate.PackageId.IsInvalid";
+
+            public const string TitleIsRequired = "OnboardingTaskTemplate.Title.IsRequired";
+
+            public const string TitleIsTooLong = "OnboardingTaskTemplate.Title.IsTooLong";
+
+            public const string DescriptionIsTooLong = "OnboardingTaskTemplate.Description.IsTooLong";
+
+            public const string OrderIsInvalid = "OnboardingTaskTemplate.Order.IsInvalid";
+
+            public const string CannotUpdateDeletedTemplate = "OnboardingTaskTemplate.Update.IsDeleted";
+
+            public const string IsAlreadyDeleted = "OnboardingTaskTemplate.Delete.IsAlreadyDeleted";
+
+            public const string DeletedByIsRequired = "OnboardingTaskTemplate.Delete.DeletedByIsRequired";
+        }
     }
 }
