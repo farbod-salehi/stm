@@ -1,4 +1,5 @@
 ﻿using STM.Domain.Entities.ClientEngagement;
+using STM.Domain.Entities.ClientEngagement.Onboarding;
 using STM.Domain.Entities.Clients;
 using STM.Domain.Exceptions;
 using System;
@@ -227,6 +228,8 @@ namespace STM.Domain.Entities.Users
 
         private readonly List<Session> _sessions = [];
 
+        private readonly List<OnboardingTaskTemplate> _onboardingTaskTemplates = [];
+
         public Tenant Tenant { get; private set; } = default!;
 
         public UserSettings UserSettings { get; private set; } = default!;
@@ -236,6 +239,8 @@ namespace STM.Domain.Entities.Users
         public IReadOnlyCollection<UserLoginAttempt> UserLoginAttempts => _userLoginAttempts;
 
         public IReadOnlyCollection<Session> Sessions => _sessions;
+
+        public IReadOnlyCollection<OnboardingTaskTemplate> OnboardingTaskTemplates => _onboardingTaskTemplates;
 
     }
 }
