@@ -114,7 +114,6 @@ namespace STM.Domain.Entities.ClientEngagement.Onboarding
             return errors;
         }
 
-
         private static List<DomainError> ValidateTitle(string title)
         {
             List<DomainError> errors = [];
