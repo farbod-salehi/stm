@@ -1,4 +1,5 @@
-﻿using STM.Domain.Entities.Clients;
+﻿using STM.Domain.Entities.ClientEngagement.Onboarding;
+using STM.Domain.Entities.Clients;
 using STM.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
@@ -259,10 +260,14 @@ namespace STM.Domain.Entities.ClientEngagement
 
         private readonly List<Session> _sessions = [];
 
+        private readonly List<OnboardingTask> _onboardingTasks = [];
+
         public Package Package { get; private set; } = default!;
 
         public Client Client { get; private set; } = default!;
 
         public IReadOnlyCollection<Session> Sessions => _sessions;
+
+        public IReadOnlyCollection<OnboardingTask>  OnboardingTasks => _onboardingTasks;
     }
 }
