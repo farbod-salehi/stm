@@ -380,5 +380,27 @@ namespace STM.Domain.Exceptions
             public const string PurposeIsInvalid = "Otp.Purpose.IsInvalid";
 
         }
+
+        public static class RefreshToken
+        {
+            public const string UserIdIsRequired = "RefreshToken.UserId.IsRequired";
+
+            public const string TokenHashIsRequired = "RefreshToken.TokenHash.IsRequired";
+
+            public const string TokenHashIsTooLong = "RefreshToken.TokenHash.IsTooLong";
+
+            public const string ExpiresAtIsInvalid = "RefreshToken.ExpiresAt.IsInvalid";
+
+            public const string DeviceIdIsRequired = "RefreshToken.DeviceId.IsRequired";
+
+            public const string DeviceIdIsTooLong = "RefreshToken.DeviceId.IsTooLong";
+
+            public const string IpAddressIsTooLong = "RefreshToken.IpAddress.IsTooLong";
+            
+            public const string IpAddressIsInvalid = "RefreshToken.IpAddress.IsInvalid";
+
+            public const string UserAgentIsTooLong = "RefreshToken.UserAgent.IsTooLong";
+
+        }
     }
 }
