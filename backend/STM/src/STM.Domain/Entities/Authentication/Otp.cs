@@ -41,11 +41,6 @@ namespace STM.Domain.Entities.Authentication
             Attempts++;
         }
 
-        public bool IsExpired()
-        {
-            return ExpiresAt <= DateTimeOffset.UtcNow;
-        }
-
         private void SetEmail(string email)
         {
             Email = email.Trim();

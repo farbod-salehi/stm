@@ -7,11 +7,14 @@ namespace STM.Domain.Entities.Authentication
     public enum OtpPurpose
     {
         SignUp = 1,
+        
+        SignIn = 2,
 
-        ForgotPassword = 2,
+        ForgotPassword = 3,
 
-        ResetPassword = 3,
+        ResetPassword = 4,
 
-        ChangeEmail = 4
+        ChangeEmail = 5,
+
     }
 }
