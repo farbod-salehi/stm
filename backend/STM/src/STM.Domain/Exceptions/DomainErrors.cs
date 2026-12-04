@@ -360,5 +360,25 @@ namespace STM.Domain.Exceptions
             public const string CannotMarkSkippedDeletedTask = "OnboardingTask.MarkAsSkipped.IsDeleted";
             public const string OnlyPendingTaskCanBeSkipped = "OnboardingTask.MarkAsSkipped.IsNotPending";
         }
+
+        public static class Otp
+        {
+            public const string EmailIsRequired = "Otp.Email.IsRequired";
+
+            public const string EmailIsTooLong = "Otp.Email.IsTooLong";
+
+            public const string EmailIsInvalid = "Otp.Email.IsInvalid";
+
+            public const string UserIdIsInvalid = "Otp.UserId.IsInvalid";
+
+            public const string HashedCodeIsRequired = "Otp.HashedCode.IsRequired";
+
+            public const string HashedCodeIsTooLong = "Otp.HashedCode.IsTooLong";
+
+            public const string ExpiresAtIsInvalid = "Otp.ExpiresAt.IsInvalid";
+
+            public const string PurposeIsInvalid = "Otp.Purpose.IsInvalid";
+
+        }
     }
 }
