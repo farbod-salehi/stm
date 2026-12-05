@@ -2,7 +2,7 @@
 using STM.Domain.Exceptions;
 
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.ClientEngagement
 {
     public class SessionMaterialTests
     {

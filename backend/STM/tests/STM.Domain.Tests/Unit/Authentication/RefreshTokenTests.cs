@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.Authentication
 {
     public class RefreshTokenTests
     {
