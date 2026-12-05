@@ -1,7 +1,7 @@
 ﻿using STM.Domain.Entities.ClientEngagement.Onboarding;
 using STM.Domain.Exceptions;
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.ClientEngagement.Onboarding
 {
     public class OnboardingTaskTests
     {

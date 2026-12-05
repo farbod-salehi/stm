@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.ClientEngagement
 {
     public class PackageTests
     {

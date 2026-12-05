@@ -1,7 +1,7 @@
 ﻿using STM.Domain.Entities.Users;
 using STM.Domain.Exceptions;
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.Users
 {
     public class UserLoginAttemptTests
     {

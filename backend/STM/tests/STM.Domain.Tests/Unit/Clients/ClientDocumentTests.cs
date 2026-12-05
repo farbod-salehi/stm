@@ -2,7 +2,7 @@
 using STM.Domain.Exceptions;
 
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.Clients
 {
     public class ClientDocumentTests
     {

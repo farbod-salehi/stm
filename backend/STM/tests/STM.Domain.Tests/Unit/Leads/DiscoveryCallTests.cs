@@ -1,7 +1,7 @@
 ﻿using STM.Domain.Entities.Leads;
 using STM.Domain.Exceptions;
 
-namespace STM.Domain.Tests.Unit
+namespace STM.Domain.Tests.Unit.Leads
 {
     public class DiscoveryCallTests
     {
