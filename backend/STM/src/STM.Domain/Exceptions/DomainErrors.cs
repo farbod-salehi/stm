@@ -402,5 +402,22 @@ namespace STM.Domain.Exceptions
             public const string UserAgentIsTooLong = "RefreshToken.UserAgent.IsTooLong";
 
         }
+
+        public static class UserSession
+        {
+            public const string UserIdIsRequired = "UserSession.UserId.IsRequired";
+
+            public const string DeviceIdIsRequired = "UserSession.DeviceId.IsRequired";
+
+            public const string DeviceIdIsTooLong = "UserSession.DeviceId.IsTooLong";
+
+            public const string DeviceNameIsTooLong = "UserSession.DeviceName.IsTooLong";
+
+            public const string IsAlreadyInactive = "UserSession.Deactivate.IsAlreadyInactive";
+
+            public const string InactiveSessionDoesNotHaveActivity = "UserSession.LastActivityAt.IsNotActive";
+
+            public const string LastActivityAtIsInvalid = "UserSession.LastActivityAt.IsInvalid";
+        }
     }
 }

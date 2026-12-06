@@ -233,6 +233,9 @@ namespace STM.Domain.Entities.Users
 
         private readonly List<RefreshToken> _refreshTokens = [];
 
+        private readonly List<UserSession> _userSessions = [];
+
+
         public Tenant Tenant { get; private set; } = default!;
 
         public UserSettings UserSettings { get; private set; } = default!;
@@ -246,6 +249,8 @@ namespace STM.Domain.Entities.Users
         public IReadOnlyCollection<OnboardingTaskTemplate> OnboardingTaskTemplates => _onboardingTaskTemplates;
 
         public IReadOnlyCollection<RefreshToken> RefreshTokens => _refreshTokens;
+
+        public IReadOnlyCollection<UserSession> UserSessions => _userSessions;
 
     }
 }
