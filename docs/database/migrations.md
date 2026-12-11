@@ -5,7 +5,7 @@
 
 ## InitialCreate
 
-Date: 2026-12-XX
+Date: 2026-12-11
 
 ### Purpose
 
@@ -19,6 +19,7 @@ Create the initial STM database schema based on the domain model.
 - OTP
 - RefreshToken
 - UserSession
+- UserLoginAttempt
 - Client
 - ClientNote
 - ClientDocument
@@ -44,9 +45,9 @@ Create the initial STM database schema based on the domain model.
 
 Then every future migration gets a new section:
 
-## Add UserSessions Indexes
+## Example: Add UserSessions Indexes
 
-Date: 2027-01-10
+Date: 2027-XX-XX
 
 ### Purpose
 
