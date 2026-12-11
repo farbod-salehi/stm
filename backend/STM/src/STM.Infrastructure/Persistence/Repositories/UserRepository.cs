@@ -8,7 +8,7 @@ namespace STM.Infrastructure.Persistence.Repositories
 {
     public class UserRepository : IUserRepository
     {
-        private readonly STMDbContext _db;
+        /*private readonly STMDbContext _db;
 
         public UserRepository(STMDbContext db) => _db = db;
 
@@ -25,6 +25,6 @@ namespace STM.Infrastructure.Persistence.Repositories
         {
             _db.Users.Update(user);
             await _db.SaveChangesAsync();
-        }
+        }*/
     }
 }

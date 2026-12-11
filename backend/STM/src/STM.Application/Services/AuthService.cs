@@ -8,7 +8,7 @@ using System.Text;
 
 namespace STM.Application.Services
 {
-    public class AuthService : IAuthService
+    public class AuthService /*: IAuthService*/
     {
         private readonly IUserRepository _users;
         private readonly IOtpRepository _otps;
@@ -25,7 +25,7 @@ namespace STM.Application.Services
 
         public async Task RegisterAsync(RegisterUserRequest request)
         {
-            var existing = await _users.GetByEmailAsync(request.Email);
+            /*var existing = await _users.GetByEmailAsync(request.Email);
             if (existing != null)
                 throw new Exception("Email already exists");
 
@@ -49,12 +49,12 @@ namespace STM.Application.Services
 
             await _otps.AddAsync(otp);
 
-            await _email.SendAsync(user.Email, "Your OTP Code", $"Your code is {otp.Code}");
+            await _email.SendAsync(user.Email, "Your OTP Code", $"Your code is {otp.Code}");*/
         }
 
         public async Task VerifyOtpAsync(VerifyOtpRequest request)
         {
-            var user = await _users.GetByEmailAsync(request.Email);
+            /*var user = await _users.GetByEmailAsync(request.Email);
             if (user == null)
                 throw new Exception("User not found");
 
@@ -66,7 +66,7 @@ namespace STM.Application.Services
                 throw new Exception("Invalid OTP");
 
             user.IsVerified = true;
-            await _users.UpdateAsync(user);
+            await _users.UpdateAsync(user);*/
         }
     }
 }

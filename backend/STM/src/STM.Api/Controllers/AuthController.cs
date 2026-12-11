@@ -16,11 +16,11 @@ namespace STM.Api.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterUserRequestModel model)
         {
-            await _auth.RegisterAsync(new RegisterUserRequest
-            {
-                Email = model.Email,
-                Password = model.Password
-            });
+            //await _auth.RegisterAsync(new RegisterUserRequest
+            //{
+            //    Email = model.Email,
+            //    Password = model.Password
+            //});
 
             return Ok("OTP sent");
         }
@@ -28,11 +28,11 @@ namespace STM.Api.Controllers
         [HttpPost("verify-otp")]
         public async Task<IActionResult> VerifyOtp(VerifyOtpRequestModel model)
         {
-            await _auth.VerifyOtpAsync(new VerifyOtpRequest
-            {
-                Email = model.Email,
-                Code = model.Code
-            });
+            //await _auth.VerifyOtpAsync(new VerifyOtpRequest
+            //{
+            //    Email = model.Email,
+            //    Code = model.Code
+            //});
 
             return Ok("Email verified");
         }
