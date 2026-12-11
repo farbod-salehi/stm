@@ -140,6 +140,8 @@ namespace STM.Domain.Entities.Leads
 
         public DateTimeOffset SubmittedAt { get; private set; }
 
+        public byte[] RowVersion { get; private set; } = default!;
+
 
         /* Navigation properties */
 

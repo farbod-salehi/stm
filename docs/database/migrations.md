@@ -1,45 +1,58 @@
 **Note:** _Entries are listed in chronological order. New migrations must be appended at the end._
 <br />
 
-## Migration: Add Soft Delete Fields to Clients
+# Database Migrations
 
-**Date:** 2026-08-02  
-**Author:** Farbod  
-**Version:** DB v1.4
+## InitialCreate
 
-### Summary
+Date: 2026-12-XX
 
-Introduce logical delete support for Clients table.
+### Purpose
 
-### Changes
+Create the initial STM database schema based on the domain model.
 
-- Added column `IsDeleted` (bit, default false, not nullable)
-- Added column `DeletedAt` (datetime, nullable)
-- Added column `DeletedBy` (uniqueidentifier, nullable)
-- Added global query filter: `IsDeleted = false`
+### Included
 
-### Reason
+- Tenant
+- User
+- UserSettings
+- OTP
+- RefreshToken
+- UserSession
+- Client
+- ClientNote
+- ClientDocument
+- ClientTimeline
+- DiscoveryCall
+- LeadForm
+- LeadFormSubmission
+- Package
+- Proposal
+- Session
+- SessionMaterial
+- OnboardingTask
+- OnboardingTaskTemplate
 
-To support safe deletion, auditability, and error recovery without losing historical client data.
+### Notes
 
-### Dependencies
-
-- Backend must update delete workflow to set these fields.
-- ClientTimeline must support `TriggerEvent = LogicalDelete`.
-- Frontend must add “Deleted Clients” view.
-- EF Core model updated with global query filter.
-
-### Rollback
-
-- Remove `IsDeleted`, `DeletedAt`, `DeletedBy` columns.
-- Remove global query filter from EF Core configuration.
-
-### Testing Notes
-
-- Verify deleted clients no longer appear in default queries.
-- Verify `.IgnoreQueryFilters()` returns deleted clients.
-- Verify delete and restore workflows update fields correctly.
+- Configurations implemented using EF Core IEntityTypeConfiguration.
+- RowVersion configured for optimistic concurrency.
+- Multi-tenant entities include TenantId.
+- Initial schema generated from STM.Domain entities.
 
 ---
 
-# New Changes
+Then every future migration gets a new section:
+
+## Add UserSessions Indexes
+
+Date: 2027-01-10
+
+### Purpose
+
+Improve lookup performance for user sessions.
+
+### Changes
+
+- Added index on UserId
+- Added index on IsActive

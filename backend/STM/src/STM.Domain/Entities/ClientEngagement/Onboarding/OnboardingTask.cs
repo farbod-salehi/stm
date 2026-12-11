@@ -211,5 +211,7 @@ namespace STM.Domain.Entities.ClientEngagement.Onboarding
         /* Navigation properties */
 
         public Proposal Proposal { get; private set; } = default!;
+
+        public Users.User? DeletedByUser { get; private set; }
     }
 }

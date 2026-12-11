@@ -179,5 +179,9 @@ namespace STM.Domain.Entities.ClientEngagement
         /* Navigation properties */
 
         public Session Session { get; private set; } = default!;
+
+        public Users.User UploadedByUser { get; private set; } = default!;
+
+        public Users.User? UpdatedByUser { get; private set; }
     }
 }

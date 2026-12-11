@@ -177,5 +177,7 @@ namespace STM.Domain.Entities.ClientEngagement.Onboarding
 
         public Package? Package { get; private set; }
 
+        public Users.User? DeletedByUser { get; private set; }
+
     }
 }

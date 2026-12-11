@@ -39,17 +39,11 @@
 ```SQL
 ALTER TABLE Sessions
 ADD CONSTRAINT CK_Sessions_TimeRange
-CHECK (StartTimeUtc < EndTimeUtc);
+CHECK (StartTime < EndTime);
 ```
 
 ```SQL
 ALTER TABLE Sessions
 ADD CONSTRAINT CK_Sessions_Status
 CHECK (Status IN ('Scheduled','Completed','Cancelled'));
-```
-
-```SQL
-ALTER TABLE Sessions
-ADD CONSTRAINT CK_Sessions_IsOnline
-CHECK (IsOnline IN (0,1));
 ```
