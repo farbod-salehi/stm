@@ -7,8 +7,8 @@ namespace STM.Application.Interfaces.Repositories
 {
     public interface IOtpRepository
     {
-        Task AddAsync(OtpCode otp);
-        Task<OtpCode> GetLatestAsync(Guid userId);
+        //Task AddAsync(OtpCode otp);
+        //Task<OtpCode> GetLatestAsync(Guid userId);
     }
 
 
