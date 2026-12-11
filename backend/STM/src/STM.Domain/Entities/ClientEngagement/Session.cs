@@ -344,6 +344,8 @@ namespace STM.Domain.Entities.ClientEngagement
 
         public Proposal Proposal { get; private set; } = default!;
 
+        public Users.User? DeletedByUser { get; private set; }
+
         public IReadOnlyCollection<SessionMaterial> SessionMaterials => _sessionMaterials;
 
     }

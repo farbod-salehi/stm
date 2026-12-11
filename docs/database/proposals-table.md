@@ -39,7 +39,7 @@
 ```SQL
 ALTER TABLE Proposals
 ADD CONSTRAINT CK_Proposals_Status
-CHECK (Status IN ('Draft', 'Sent', 'Accepted', 'Rejected''));
+CHECK (Status IN ('Draft', 'Sent', 'Accepted', 'Rejected'));
 ```
 
 ```SQL

@@ -235,6 +235,7 @@ namespace STM.Domain.Entities.Users
 
         private readonly List<UserSession> _userSessions = [];
 
+        private readonly List<Otp> _otps = [];
 
         public Tenant Tenant { get; private set; } = default!;
 
@@ -251,6 +252,8 @@ namespace STM.Domain.Entities.Users
         public IReadOnlyCollection<RefreshToken> RefreshTokens => _refreshTokens;
 
         public IReadOnlyCollection<UserSession> UserSessions => _userSessions;
+
+        public IReadOnlyCollection<Otp> Otps => _otps;
 
     }
 }

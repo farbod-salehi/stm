@@ -15,4 +15,4 @@
 
 ## Indexes
 
-- `IX_Tenant_Domain` (unique)
+- `IX_Tenants_Domain` (unique)

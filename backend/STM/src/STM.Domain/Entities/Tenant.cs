@@ -1,5 +1,6 @@
 ﻿using STM.Domain.Entities.ClientEngagement;
 using STM.Domain.Entities.Clients;
+using STM.Domain.Entities.Leads;
 using STM.Domain.Entities.Users;
 using STM.Domain.Exceptions;
 using System;
@@ -140,11 +141,15 @@ namespace STM.Domain.Entities
 
         private readonly List<Package> _packages = [];
 
+        private readonly List<LeadForm> _leadForms = [];
+
         public IReadOnlyCollection<User> Users => _users;
 
         public IReadOnlyCollection<Client> Clients => _clients;
 
         public IReadOnlyCollection<Package> Packages => _packages;
+
+        public IReadOnlyCollection<LeadForm> LeadForms => _leadForms;
 
     }
 }

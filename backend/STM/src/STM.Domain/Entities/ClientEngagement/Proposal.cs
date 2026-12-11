@@ -266,6 +266,8 @@ namespace STM.Domain.Entities.ClientEngagement
 
         public Client Client { get; private set; } = default!;
 
+        public Users.User? DeletedByUser { get; private set; }
+
         public IReadOnlyCollection<Session> Sessions => _sessions;
 
         public IReadOnlyCollection<OnboardingTask>  OnboardingTasks => _onboardingTasks;

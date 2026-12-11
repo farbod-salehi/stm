@@ -33,7 +33,7 @@ namespace STM.Domain.Entities.Leads
             UpdatedAt = null;
             IsDeleted = false;
             DeletedAt = null;
-            DeleteByUser = null;
+            DeletedBy = null;
         }
 
         public void Update(string title, string description, string fieldsJson, bool isActive)
@@ -170,7 +170,7 @@ namespace STM.Domain.Entities.Leads
 
         public Tenant Tenant { get; private set; } = default!;
 
-        public Users.User? DeleteByUser { get; private set; }
+        public Users.User? DeletedByUser { get; private set; }
 
         public IReadOnlyCollection<LeadFormSubmission> LeadFormSubmissions => _leadFormSubmissions;
     }

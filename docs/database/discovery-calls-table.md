@@ -8,7 +8,7 @@
 | ClientId        | GUID           | Foreign key referencing Clients table; (Required, Indexed)                                 |
 | ScheduledAt     | DATETIMEOFFSET | Calling timestamp; (Required, Indexed)                                                     |
 | DurationMinutes | INT            | Planned duration: 15, 30, 45, 60, etc. ; (Required)                                        |
-| Status          | NVARCHAR(20)   | Scheduled, Completed, No-Show; (Required, Indexed, Default: 'Scheduled')                   |
+| Status          | NVARCHAR(20)   | Scheduled, Completed, No_Show; (Required, Indexed, Default: 'Scheduled')                   |
 | Outcome         | NVARCHAR(20)   | Qualified, NotQualified, NoShow; (Not Required)                                            |
 | Notes           | NVARCHAR(MAX)  | Consultant notes about the call; (Not Required)                                            |
 | ExternalEventId | NVARCHAR(200)  | ID of the event in Google/Outlook calendar, used for updates/cancellations; (Not Required) |
@@ -34,13 +34,13 @@
 ```SQL
 ALTER TABLE DiscoveryCalls
 ADD CONSTRAINT CK_DiscoveryCalls_Status
-CHECK (Status IN ('Scheduled', 'Completed', 'No-Show'));
+CHECK (Status IN ('Scheduled', 'Completed', 'No_Show'));
 ```
 
 ```SQL
 ALTER TABLE DiscoveryCalls
 ADD CONSTRAINT CK_DiscoveryCalls_Outcome
-CHECK (Outcome IN ('Qualified', 'NotQualified', 'NoShow'));
+CHECK (Outcome IS NULL OR Outcome IN ('Qualified', 'NotQualified', 'NoShow'));
 ```
 
 ```SQL
