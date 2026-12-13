@@ -10,14 +10,6 @@ namespace STM.Domain.Entities.Authentication
 {
     public sealed class RefreshToken
     {
-        private const int TokenHashMaxLength = 256;
-
-        private const int DeviceIdMaxLength = 64;
-
-        private const int IpAddressMaxLength = 64;
-
-        private const int UserAgentMaxLength = 256;
-
         private RefreshToken() { /* EF Core constructor */ }
 
         public RefreshToken(Guid userId, string tokenHash, DateTimeOffset expiresAt, string deviceId, string? ipAddress, string? userAgent)
@@ -80,7 +72,7 @@ namespace STM.Domain.Entities.Authentication
 
             if(string.IsNullOrWhiteSpace(tokenHash))
                 errors.Add(new DomainError(DomainErrors.RefreshToken.TokenHashIsRequired));
-            else if (tokenHash.Trim().Length > TokenHashMaxLength)
+            else if (tokenHash.Trim().Length > RefreshTokenConstants.TokenHashMaxLength)
                 errors.Add(new DomainError(DomainErrors.RefreshToken.TokenHashIsTooLong));
 
             return errors;
@@ -102,7 +94,7 @@ namespace STM.Domain.Entities.Authentication
 
             if (string.IsNullOrWhiteSpace(deviceId))
                 errors.Add(new DomainError(DomainErrors.RefreshToken.DeviceIdIsRequired));
-            else if (deviceId.Trim().Length > DeviceIdMaxLength)
+            else if (deviceId.Trim().Length > RefreshTokenConstants.DeviceIdMaxLength)
                 errors.Add(new DomainError(DomainErrors.RefreshToken.DeviceIdIsTooLong));
 
             return errors;
@@ -116,7 +108,7 @@ namespace STM.Domain.Entities.Authentication
             {
                 string trimmedIpAddress = ipAddress.Trim();
 
-                if (trimmedIpAddress.Length > IpAddressMaxLength)
+                if (trimmedIpAddress.Length > RefreshTokenConstants.IpAddressMaxLength)
                     errors.Add(new DomainError(DomainErrors.RefreshToken.IpAddressIsTooLong));
                 else if (!IPAddress.TryParse(trimmedIpAddress, out _))
                     errors.Add(new DomainError(DomainErrors.RefreshToken.IpAddressIsInvalid));
@@ -129,7 +121,7 @@ namespace STM.Domain.Entities.Authentication
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(userAgent) && userAgent.Trim().Length > UserAgentMaxLength)
+            if (!string.IsNullOrWhiteSpace(userAgent) && userAgent.Trim().Length > RefreshTokenConstants.UserAgentMaxLength)
                 errors.Add(new DomainError(DomainErrors.RefreshToken.UserAgentIsTooLong));
 
             return errors;

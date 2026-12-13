@@ -28,19 +28,19 @@ namespace STM.Infrastructure.Persistence.Configurations.Users
         private static void ConfigureProperties(EntityTypeBuilder<UserLoginAttempt> builder)
         {
             builder.Property(userLoginAttempt => userLoginAttempt.Email)
-                .HasMaxLength(256)
+                .HasMaxLength(UserLoginAttemptConstants.EmailMaxLength)
                 .IsRequired();
 
             builder.Property(userLoginAttempt => userLoginAttempt.IsSuccessful);
 
             builder.Property(userLoginAttempt => userLoginAttempt.IpAddress)
-                .HasMaxLength(64);
+                .HasMaxLength(UserLoginAttemptConstants.IpAddressMaxLength);
 
             builder.Property(userLoginAttempt => userLoginAttempt.UserAgent)
-                .HasMaxLength(512);
+                .HasMaxLength(UserLoginAttemptConstants.UserAgentMaxLength);
 
             builder.Property(userLoginAttempt => userLoginAttempt.DeviceId)
-                .HasMaxLength(64);
+                .HasMaxLength(UserLoginAttemptConstants.DeviceIdMaxLength);
 
             builder.Property(userLoginAttempt => userLoginAttempt.CreatedAt);
 

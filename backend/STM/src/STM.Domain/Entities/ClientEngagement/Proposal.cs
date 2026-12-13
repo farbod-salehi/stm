@@ -10,13 +10,6 @@ namespace STM.Domain.Entities.ClientEngagement
 {
     public sealed class Proposal
     {
-        private const int PackageNameMaxLength = 200;
-
-        private const int PackageDescriptionMaxLength = 5000;
-
-        private const decimal PackageMaxPrice = 99999999.99m;
-
-        private const int NotesMaxLength = 5000;
 
         private Proposal() { /* EF Core constructor */ }
 
@@ -173,7 +166,7 @@ namespace STM.Domain.Entities.ClientEngagement
 
             if(string.IsNullOrWhiteSpace(packageName))
                 errors.Add(new DomainError(DomainErrors.Proposal.PackageNameIsRequired));
-            else if (packageName.Trim().Length > PackageNameMaxLength)
+            else if (packageName.Trim().Length > ProposalConstants.PackageNameMaxLength)
                 errors.Add(new DomainError(DomainErrors.Proposal.PackageNameIsTooLong));
 
             return errors;
@@ -183,7 +176,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if(!string.IsNullOrWhiteSpace(packageDescription) && packageDescription.Trim().Length > PackageDescriptionMaxLength)
+            if(!string.IsNullOrWhiteSpace(packageDescription) && packageDescription.Trim().Length > ProposalConstants.PackageDescriptionMaxLength)
                 errors.Add(new DomainError(DomainErrors.Proposal.PackageDescriptionIsTooLong));
 
             return errors;
@@ -193,7 +186,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if(packagePrice <= 0 || packagePrice > PackageMaxPrice)
+            if(packagePrice <= 0 || packagePrice > ProposalConstants.PackageMaxPrice)
                 errors.Add(new DomainError(DomainErrors.Proposal.PackagePriceIsInvalid));
 
             return errors;
@@ -213,7 +206,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(notes) && notes.Trim().Length > NotesMaxLength)
+            if (!string.IsNullOrWhiteSpace(notes) && notes.Trim().Length > ProposalConstants.NotesMaxLength)
                 errors.Add(new DomainError(DomainErrors.Proposal.NotesIsTooLong));
 
             return errors;

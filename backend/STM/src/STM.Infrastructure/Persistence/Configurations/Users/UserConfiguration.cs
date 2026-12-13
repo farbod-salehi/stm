@@ -37,15 +37,15 @@ namespace STM.Infrastructure.Persistence.Configurations.Users
         private static void ConfigureProperties(EntityTypeBuilder<User> builder)
         {
             builder.Property(user => user.Email)
-                .HasMaxLength(320)
+                .HasMaxLength(UserConstants.EmailMaxLength)
                 .IsRequired();
 
             builder.Property(user => user.PasswordHash)
-               .HasMaxLength(500)
+               .HasMaxLength(UserConstants.PasswordHashMaxLength)
                .IsRequired();
 
             builder.Property(user => user.FullName)
-               .HasMaxLength(200)
+               .HasMaxLength(UserConstants.FullNameMaxLength)
                .IsRequired();
 
             builder.Property(user => user.Role)

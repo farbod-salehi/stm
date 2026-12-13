@@ -5,19 +5,7 @@ namespace STM.Domain.Entities.ClientEngagement
 {
     public sealed class Session
     {
-        private const int TitleMaxLength = 200;
-
-        private const int DescriptionMaxLength = 5000;
-
-        private const int MeetingUrlMaxLength = 500;
-
-        private const int LocationMaxLength = 300;
-
-        private const int ExternalEventIdMaxLength = 200;
-
-        private const int ReminderJobIdMaxLength = 100;
-
-        private Session() { /* EF Core construction */ }
+       private Session() { /* EF Core construction */ }
 
         private Session(Guid consultantId, Guid proposalId, string title, string? description, DateTimeOffset startTime, 
             DateTimeOffset endTime,  string? externalEventId, string? reminderJobId, string? meetingUrl, string? location,bool isOnline)
@@ -213,7 +201,7 @@ namespace STM.Domain.Entities.ClientEngagement
 
             if(string.IsNullOrWhiteSpace(title))
                 errors.Add(new DomainError(DomainErrors.Session.TitleIsRequired));
-            else if(title.Trim().Length > TitleMaxLength)
+            else if(title.Trim().Length > SessionConstants.TitleMaxLength)
                 errors.Add(new DomainError(DomainErrors.Session.TitleIsTooLong));
 
             return errors;
@@ -223,7 +211,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > DescriptionMaxLength)
+            if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > SessionConstants.DescriptionMaxLength)
                 errors.Add(new DomainError(DomainErrors.Session.DescriptionIsTooLong));
 
             return errors;
@@ -255,7 +243,7 @@ namespace STM.Domain.Entities.ClientEngagement
                     errors.Add(new DomainError(DomainErrors.Session.MeetingUrlIsRequired));
                 else if (!Uri.TryCreate(meetingUrl.Trim(), UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
                     errors.Add(new DomainError(DomainErrors.Session.MeetingUrlIsInvalid));
-                else if (meetingUrl.Trim().Length > MeetingUrlMaxLength)
+                else if (meetingUrl.Trim().Length > SessionConstants.MeetingUrlMaxLength)
                     errors.Add(new DomainError(DomainErrors.Session.MeetingUrlIsTooLong));
 
                 if (!string.IsNullOrWhiteSpace(location))
@@ -268,7 +256,7 @@ namespace STM.Domain.Entities.ClientEngagement
 
                 if (string.IsNullOrWhiteSpace(location))
                     errors.Add(new DomainError(DomainErrors.Session.LocationIsRequired));
-                else if (location.Trim().Length > LocationMaxLength)
+                else if (location.Trim().Length > SessionConstants.LocationMaxLength)
                     errors.Add(new DomainError(DomainErrors.Session.LocationIsTooLong));
 
             }
@@ -280,7 +268,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(externalEventId) && externalEventId.Trim().Length > ExternalEventIdMaxLength)
+            if (!string.IsNullOrWhiteSpace(externalEventId) && externalEventId.Trim().Length > SessionConstants.ExternalEventIdMaxLength)
                 errors.Add(new DomainError(DomainErrors.Session.ExternalEventIdIsTooLong));
 
             return errors;
@@ -290,7 +278,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(reminderJobId) && reminderJobId.Trim().Length > ReminderJobIdMaxLength)
+            if (!string.IsNullOrWhiteSpace(reminderJobId) && reminderJobId.Trim().Length > SessionConstants.ReminderJobIdMaxLength)
                 errors.Add(new DomainError(DomainErrors.Session.ReminderJobIdIsTooLong));
 
             return errors;

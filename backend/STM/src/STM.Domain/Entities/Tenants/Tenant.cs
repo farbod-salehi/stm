@@ -6,7 +6,7 @@ using STM.Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 
-namespace STM.Domain.Entities
+namespace STM.Domain.Entities.Tenants
 {
     public sealed class Tenant
     {
@@ -28,9 +28,6 @@ namespace STM.Domain.Entities
             "stmapp",
             "login"
         };
-
-        private const int DomainMaxLength = 50;
-        private const int DomainMinLength = 3;
 
 
         private Tenant() { /* EF Core constructor*/ }
@@ -92,8 +89,8 @@ namespace STM.Domain.Entities
 
             domain = domain.Trim().ToLowerInvariant();
 
-            if (domain.Length < DomainMinLength || domain.Length > DomainMaxLength)
-                errors.Add(new DomainError(DomainErrors.Tenant.DomainLength, new { MinLength = DomainMinLength, MaxLength = DomainMaxLength }));
+            if (domain.Length < TenantConstants.DomainMinLength || domain.Length > TenantConstants.DomainMaxLength)
+                errors.Add(new DomainError(DomainErrors.Tenant.DomainLength, new { MinLength = TenantConstants.DomainMinLength, MaxLength = TenantConstants.DomainMaxLength }));
 
             var invalidCharacters = domain.Where(c => !char.IsLetterOrDigit(c) && c != '-').Distinct().ToArray();
 

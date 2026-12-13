@@ -8,8 +8,6 @@ namespace STM.Domain.Entities.Users
 {
     public sealed class UserSettings
     {
-        private const int MaxTimezoneLength = 100;
-
         private UserSettings() { /* EF Core constructor */ }
 
         public UserSettings(Guid userId, string timezone, NotificationPreferences notificationPreferences, CalendarIntegrationToken? calendarIntegrationToken)
@@ -72,7 +70,7 @@ namespace STM.Domain.Entities.Users
 
             timezone = timezone.Trim();
 
-            if (timezone.Length > MaxTimezoneLength)
+            if (timezone.Length > UserSettingsConstants.MaxTimezoneLength)
             {
                 errors.Add(new DomainError(DomainErrors.UserSettings.TimezoneTooLong));
 

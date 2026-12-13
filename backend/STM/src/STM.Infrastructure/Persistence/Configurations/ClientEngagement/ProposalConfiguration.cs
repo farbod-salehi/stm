@@ -42,7 +42,7 @@ namespace STM.Infrastructure.Persistence.Configurations.ClientEngagement
         private static void ConfigureProperties(EntityTypeBuilder<Proposal> builder)
         {
             builder.Property(proposal => proposal.PackageName)
-                .HasMaxLength(200)
+                .HasMaxLength(ProposalConstants.PackageNameMaxLength)
                 .IsRequired();
 
             builder.Property(proposal => proposal.PackageDescription);

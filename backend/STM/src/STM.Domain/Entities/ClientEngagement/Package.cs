@@ -1,16 +1,11 @@
 ﻿using STM.Domain.Entities.ClientEngagement.Onboarding;
+using STM.Domain.Entities.Tenants;
 using STM.Domain.Exceptions;
 
 namespace STM.Domain.Entities.ClientEngagement
 {
     public sealed class Package
     {
-        private const int NameMaxLength = 200;
-
-        private const int DescriptionMaxLength = 5000;
-
-        private const decimal MaxPrice = 99999999.99m;
-
         private Package() { /* EF Core constructor */ }
 
         public Package(Guid tenantId, string name, string? description, decimal price, int sessionsIncluded)
@@ -91,7 +86,7 @@ namespace STM.Domain.Entities.ClientEngagement
 
             if(string.IsNullOrWhiteSpace(name))
                 errors.Add(new DomainError(DomainErrors.Package.NameIsRequired));
-            else if(name.Trim().Length > NameMaxLength)
+            else if(name.Trim().Length > PackageConstants.NameMaxLength)
                 errors.Add(new DomainError(DomainErrors.Package.NameIsTooLong));
 
             return errors;
@@ -101,7 +96,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > DescriptionMaxLength)
+            if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > PackageConstants.DescriptionMaxLength)
                 errors.Add(new DomainError(DomainErrors.Package.DescriptionIsTooLong));
            
             return errors;
@@ -111,7 +106,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if(price <= 0 || price > MaxPrice)
+            if(price <= 0 || price > PackageConstants.MaxPrice)
                 errors.Add(new DomainError(DomainErrors.Package.PriceIsInvalid));
 
             return errors;

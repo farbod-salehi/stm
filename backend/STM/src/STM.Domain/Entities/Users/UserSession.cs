@@ -4,10 +4,6 @@ namespace STM.Domain.Entities.Users
 {
     public sealed class UserSession
     {
-        private const int DeviceIdMaxLength = 64;
-
-        private const int DeviceNameMaxLength = 128;
-
         private UserSession() { /* EF Core constructor */ }
 
         public UserSession(Guid userId, string deviceId, string? deviceName)
@@ -77,7 +73,7 @@ namespace STM.Domain.Entities.Users
 
             if(string.IsNullOrWhiteSpace(deviceId))
                 errors.Add(new DomainError(DomainErrors.UserSession.DeviceIdIsRequired));
-            else if(deviceId.Trim().Length > DeviceIdMaxLength)
+            else if(deviceId.Trim().Length > UserSessionConstants.DeviceIdMaxLength)
                 errors.Add(new DomainError(DomainErrors.UserSession.DeviceIdIsTooLong));
 
             return errors;
@@ -87,7 +83,7 @@ namespace STM.Domain.Entities.Users
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(deviceName) && deviceName.Trim().Length > DeviceNameMaxLength)
+            if (!string.IsNullOrWhiteSpace(deviceName) && deviceName.Trim().Length > UserSessionConstants.DeviceNameMaxLength)
                 errors.Add(new DomainError(DomainErrors.UserSession.DeviceNameIsTooLong));
 
             return errors;

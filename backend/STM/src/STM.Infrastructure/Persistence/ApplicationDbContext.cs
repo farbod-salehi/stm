@@ -1,10 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using STM.Domain.Entities;
 using STM.Domain.Entities.Authentication;
 using STM.Domain.Entities.ClientEngagement;
 using STM.Domain.Entities.ClientEngagement.Onboarding;
 using STM.Domain.Entities.Clients;
 using STM.Domain.Entities.Leads;
+using STM.Domain.Entities.Tenants;
 using STM.Domain.Entities.Users;
 
 

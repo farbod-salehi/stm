@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using STM.Domain.Entities;
+using STM.Domain.Entities.Tenants;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,11 +29,11 @@ namespace STM.Infrastructure.Persistence.Configurations
         private static void ConfigureProperties(EntityTypeBuilder<Tenant> builder)
         {
             builder.Property(tenant => tenant.Name)
-                .HasMaxLength(200)
+                .HasMaxLength(TenantConstants.NameMaxLength)
                 .IsRequired();
 
             builder.Property(tenant => tenant.Domain)
-               .HasMaxLength(50)
+               .HasMaxLength(TenantConstants.DomainMaxLength)
                .IsRequired();
 
             builder.Property(tenant => tenant.CreatedAt);

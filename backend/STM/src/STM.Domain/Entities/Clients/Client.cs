@@ -1,5 +1,6 @@
 ﻿using STM.Domain.Entities.ClientEngagement;
 using STM.Domain.Entities.Leads;
+using STM.Domain.Entities.Tenants;
 using STM.Domain.Entities.Users;
 using STM.Domain.Exceptions;
 using System;
@@ -11,10 +12,6 @@ namespace STM.Domain.Entities.Clients
 {
     public sealed class Client
     {
-
-        private const int MaxTimezoneLength = 100;
-        private const int MaxPhoneLength = 50;
-        private const int MaxFullNameLength = 200;
 
         private Client() { /* EF Core constructor*/ }
 
@@ -92,7 +89,7 @@ namespace STM.Domain.Entities.Clients
 
             if (string.IsNullOrWhiteSpace(fullName))
                 errors.Add(new DomainError(DomainErrors.Client.FullNameRequired));
-            else if (fullName.Trim().Length > MaxFullNameLength)
+            else if (fullName.Trim().Length > ClientConstants.MaxFullNameLength)
                 errors.Add(new DomainError(DomainErrors.Client.FullNameTooLong));
 
             return errors;
@@ -131,7 +128,7 @@ namespace STM.Domain.Entities.Clients
 
             timezone = timezone.Trim();
 
-            if (timezone.Length > MaxTimezoneLength)
+            if (timezone.Length > ClientConstants.MaxTimezoneLength)
             {
                 errors.Add(new DomainError(DomainErrors.Client.TimezoneTooLong));
 
@@ -169,7 +166,7 @@ namespace STM.Domain.Entities.Clients
             {
                 phone = phone.Trim();
 
-                if (phone.Length > MaxPhoneLength)
+                if (phone.Length > ClientConstants.MaxPhoneLength)
                     errors.Add(new DomainError(DomainErrors.Client.PhoneTooLong));
             }
 

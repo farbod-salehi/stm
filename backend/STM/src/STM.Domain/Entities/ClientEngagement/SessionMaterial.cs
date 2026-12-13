@@ -8,12 +8,6 @@ namespace STM.Domain.Entities.ClientEngagement
 {
     public sealed class SessionMaterial
     {
-        private const int TitleMaxLength = 200;
-
-        private const int DescriptionMaxLength = 5000;
-
-        private const int FileUrlMaxLength = 500;
-
         private SessionMaterial() { /* EF Core construction */ }
 
         public SessionMaterial(Guid sessionId, string title, string? description, string fileUrl, 
@@ -96,7 +90,7 @@ namespace STM.Domain.Entities.ClientEngagement
 
             if(string.IsNullOrWhiteSpace(title))
                 errors.Add(new DomainError(DomainErrors.SessionMaterial.TitleIsRequired));
-            else if(title.Trim().Length > TitleMaxLength)
+            else if(title.Trim().Length > SessionMaterialConstants.TitleMaxLength)
                 errors.Add(new DomainError(DomainErrors.SessionMaterial.TitleIsTooLong));
 
             return errors;
@@ -106,7 +100,7 @@ namespace STM.Domain.Entities.ClientEngagement
         {
             List<DomainError> errors = [];
 
-            if(!string.IsNullOrWhiteSpace(description) && description.Trim().Length > DescriptionMaxLength)
+            if(!string.IsNullOrWhiteSpace(description) && description.Trim().Length > SessionMaterialConstants.DescriptionMaxLength)
                 errors.Add(new DomainError(DomainErrors.SessionMaterial.DescriptionIsTooLong));
 
             return errors;
@@ -118,7 +112,7 @@ namespace STM.Domain.Entities.ClientEngagement
 
             if (string.IsNullOrWhiteSpace(fileUrl))
                 errors.Add(new DomainError(DomainErrors.SessionMaterial.FileUrlIsRequired));
-            else if (fileUrl.Trim().Length > FileUrlMaxLength)
+            else if (fileUrl.Trim().Length > SessionMaterialConstants.FileUrlMaxLength)
                 errors.Add(new DomainError(DomainErrors.SessionMaterial.FileUrlIsTooLong));
 
             return errors;

@@ -9,11 +9,6 @@ namespace STM.Domain.Entities.Users
 {
     public sealed class UserLoginAttempt
     {
-        private const int EmailMaxLength = 256;
-        private const int IpAddressMaxLength = 64;
-        private const int UserAgentMaxLength = 512;
-        private const int DeviceIdMaxLength = 64;
-
         private UserLoginAttempt() { /* EF Core constructor */ }
 
         public UserLoginAttempt(Guid? userId, string email, bool isSuccessful, 
@@ -63,7 +58,7 @@ namespace STM.Domain.Entities.Users
 
             email = email.Trim();
 
-            if (email.Length > EmailMaxLength)
+            if (email.Length > UserLoginAttemptConstants.EmailMaxLength)
                 errors.Add(new DomainError(DomainErrors.UserLoginAttempt.EmailIsTooLong));
             else
             {
@@ -84,7 +79,7 @@ namespace STM.Domain.Entities.Users
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(ipAddress) && ipAddress.Trim().Length > IpAddressMaxLength)
+            if (!string.IsNullOrWhiteSpace(ipAddress) && ipAddress.Trim().Length > UserLoginAttemptConstants.IpAddressMaxLength)
                 errors.Add(new DomainError(DomainErrors.UserLoginAttempt.IpAddressIsTooLong));
 
             return errors;
@@ -94,7 +89,7 @@ namespace STM.Domain.Entities.Users
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(userAgent) && userAgent.Trim().Length > UserAgentMaxLength)
+            if (!string.IsNullOrWhiteSpace(userAgent) && userAgent.Trim().Length > UserLoginAttemptConstants.UserAgentMaxLength)
                 errors.Add(new DomainError(DomainErrors.UserLoginAttempt.UserAgentIsTooLong));
 
             return errors;
@@ -104,7 +99,7 @@ namespace STM.Domain.Entities.Users
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(deviceId) && deviceId.Trim().Length > DeviceIdMaxLength)
+            if (!string.IsNullOrWhiteSpace(deviceId) && deviceId.Trim().Length > UserLoginAttemptConstants.DeviceIdMaxLength)
                 errors.Add(new DomainError(DomainErrors.UserLoginAttempt.DeviceIdIsTooLong));
 
             return errors;

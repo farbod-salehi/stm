@@ -2,6 +2,7 @@
 using STM.Domain.Entities.ClientEngagement;
 using STM.Domain.Entities.ClientEngagement.Onboarding;
 using STM.Domain.Entities.Clients;
+using STM.Domain.Entities.Tenants;
 using STM.Domain.Exceptions;
 using System;
 using System.Collections.Generic;

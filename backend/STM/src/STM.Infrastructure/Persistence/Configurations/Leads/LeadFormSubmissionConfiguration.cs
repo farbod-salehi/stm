@@ -29,14 +29,14 @@ namespace STM.Infrastructure.Persistence.Configurations.Leads
         private static void ConfigureProperties(EntityTypeBuilder<LeadFormSubmission> builder)
         {
             builder.Property(leadFormSubmission => leadFormSubmission.FullName)
-                .HasMaxLength(200)
+                .HasMaxLength(LeadFormSubmissionConstants.FullNameMaxLength)
                 .IsRequired();
 
             builder.Property(leadFormSubmission => leadFormSubmission.Email)
-                .HasMaxLength(320);
+                .HasMaxLength(LeadFormSubmissionConstants.EmailMaxLength);
 
             builder.Property(leadFormSubmission => leadFormSubmission.Phone)
-                .HasMaxLength(50);
+                .HasMaxLength(LeadFormSubmissionConstants.PhoneMaxLength);
 
             builder.Property(leadFormSubmission => leadFormSubmission.AnswersJson)
                 .IsRequired();
