@@ -8,12 +8,6 @@ namespace STM.Domain.Entities.Leads
 {
     public sealed class LeadFormSubmission
     {
-        private const int FullNameMaxLength = 200;
-
-        private const int EmailMaxLength = 320;
-
-        private const int PhoneMaxLength = 50;
-
         private LeadFormSubmission() { /* EF Core construction */ }
 
         public LeadFormSubmission(Guid leadFormId, string fullName, string? email, string? phone, string answersJson)
@@ -54,7 +48,7 @@ namespace STM.Domain.Entities.Leads
 
             if(string.IsNullOrWhiteSpace(fullName))
                 errors.Add(new DomainError(DomainErrors.LeadFormSubmission.FullNameIsRequired));
-            else if (fullName.Trim().Length > FullNameMaxLength)
+            else if (fullName.Trim().Length > LeadFormSubmissionConstants.FullNameMaxLength)
                 errors.Add(new DomainError(DomainErrors.LeadFormSubmission.FullNameIsTooLong));
 
             return errors;
@@ -66,7 +60,7 @@ namespace STM.Domain.Entities.Leads
 
             if (!string.IsNullOrWhiteSpace(email))
             {
-                if(email.Trim().Length > EmailMaxLength)
+                if(email.Trim().Length > LeadFormSubmissionConstants.EmailMaxLength)
                     errors.Add(new DomainError(DomainErrors.LeadFormSubmission.EmailIsTooLong));
                 else
                 {
@@ -89,7 +83,7 @@ namespace STM.Domain.Entities.Leads
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(phone) && phone.Trim().Length > PhoneMaxLength)
+            if (!string.IsNullOrWhiteSpace(phone) && phone.Trim().Length > LeadFormSubmissionConstants.PhoneMaxLength)
                 errors.Add(new DomainError(DomainErrors.LeadFormSubmission.PhoneIsTooLong));
 
             return errors;

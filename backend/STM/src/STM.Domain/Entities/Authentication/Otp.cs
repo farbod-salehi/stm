@@ -9,9 +9,6 @@ namespace STM.Domain.Entities.Authentication
 {
     public sealed class Otp
     {
-        private const int EmailMaxLength = 256;
-        private const int HashedCodeMaxLength = 256;
-
         private Otp() { /* EF Core constructor */ }
 
         public Otp(string email, Guid? userId, string hashedCode, DateTimeOffset expiresAt, OtpPurpose purpose)
@@ -57,7 +54,7 @@ namespace STM.Domain.Entities.Authentication
 
             if (string.IsNullOrWhiteSpace(email))
                 errors.Add(new DomainError(DomainErrors.Otp.EmailIsRequired));
-            else if(email.Trim().Length > EmailMaxLength)
+            else if(email.Trim().Length > OtpConstants.EmailMaxLength)
                 errors.Add(new DomainError(DomainErrors.Otp.EmailIsTooLong));
 
             if (errors.Count > 0)
@@ -92,7 +89,7 @@ namespace STM.Domain.Entities.Authentication
 
             if(string.IsNullOrWhiteSpace(hashedCode))
                 errors.Add(new DomainError(DomainErrors.Otp.HashedCodeIsRequired));
-            else if(hashedCode.Trim().Length > HashedCodeMaxLength)
+            else if(hashedCode.Trim().Length > OtpConstants.HashedCodeMaxLength)
                 errors.Add(new DomainError(DomainErrors.Otp.HashedCodeIsTooLong));
 
             return errors;

@@ -31,11 +31,11 @@ namespace STM.Infrastructure.Persistence.Configurations.Authentication
         {
             builder.Property(otp => otp.Email)
                 .IsRequired()
-                .HasMaxLength(256);
+                .HasMaxLength(OtpConstants.EmailMaxLength);
 
             builder.Property(otp => otp.HashedCode)
                 .IsRequired()
-                .HasMaxLength(256);
+                .HasMaxLength(OtpConstants.HashedCodeMaxLength);
 
             builder.Property(otp => otp.ExpiresAt);
 

@@ -7,8 +7,6 @@ namespace STM.Domain.Entities.Clients
 {
     public sealed class ClientDocument
     {
-        private const int FileUrlMaxLength = 500;
-
         private ClientDocument() { /* EF Core constructor */ }
 
         public ClientDocument(Guid clientId, Guid uploadedByUserId, string fileUrl, ClientDocumentType type)
@@ -73,7 +71,7 @@ namespace STM.Domain.Entities.Clients
 
             if (string.IsNullOrWhiteSpace(fileUrl))
                 errors.Add(new DomainError(DomainErrors.ClientDocument.FileUrlIsRequired));
-            else if(fileUrl.Length > FileUrlMaxLength)
+            else if(fileUrl.Length > ClientDocumentConstants.FileUrlMaxLength)
                 errors.Add(new DomainError(DomainErrors.ClientDocument.FileUrlIsTooLong));
 
             return errors;

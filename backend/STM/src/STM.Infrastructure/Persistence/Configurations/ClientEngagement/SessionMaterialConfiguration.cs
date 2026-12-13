@@ -28,14 +28,14 @@ namespace STM.Infrastructure.Persistence.Configurations.ClientEngagement
         private static void ConfigureProperties(EntityTypeBuilder<SessionMaterial> builder)
         {
             builder.Property(sessionMaterial => sessionMaterial.Title)
-                .HasMaxLength(200)
+                .HasMaxLength(SessionMaterialConstants.TitleMaxLength)
                 .IsRequired();
 
             builder.Property(sessionMaterial => sessionMaterial.Description);
 
             builder.Property(sessionMaterial => sessionMaterial.FileUrl)
                 .IsRequired()
-                .HasMaxLength(500);
+                .HasMaxLength(SessionMaterialConstants.FileUrlMaxLength);
 
             builder.Property(sessionMaterial => sessionMaterial.FileType)
                 .HasConversion<string>()

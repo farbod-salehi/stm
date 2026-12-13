@@ -4,10 +4,6 @@ namespace STM.Domain.Entities.Leads
 {
     public sealed class DiscoveryCall
     {
-        private const int ExternalEventIdMaxLength = 200;
-
-        private const int NotesMaxLength = 5000;
-
         private DiscoveryCall() { /* EF Core construction */ }
 
         public DiscoveryCall(Guid clientId, DateTimeOffset scheduledAt, int durationMinutes, string? notes, string? externalEventId)
@@ -195,7 +191,7 @@ namespace STM.Domain.Entities.Leads
         {
             List<DomainError> erros = [];
 
-            if(!string.IsNullOrWhiteSpace(notes) && notes.Trim().Length > NotesMaxLength)
+            if(!string.IsNullOrWhiteSpace(notes) && notes.Trim().Length > DiscoveryCallConstants.NotesMaxLength)
                 erros.Add(new DomainError(DomainErrors.DiscoveryCall.NotesIsTooLong));
 
             return erros;
@@ -205,7 +201,7 @@ namespace STM.Domain.Entities.Leads
         {
             List<DomainError> erros = [];
 
-            if (!string.IsNullOrWhiteSpace(externalEventId) && externalEventId.Trim().Length > ExternalEventIdMaxLength)
+            if (!string.IsNullOrWhiteSpace(externalEventId) && externalEventId.Trim().Length > DiscoveryCallConstants.ExternalEventIdMaxLength)
                 erros.Add(new DomainError(DomainErrors.DiscoveryCall.ExternalEventIdIsTooLong));
 
             return erros;

@@ -35,7 +35,7 @@ namespace STM.Infrastructure.Persistence.Configurations.Clients
         private static void ConfigureProperties(EntityTypeBuilder<ClientDocument> builder)
         {
             builder.Property(clientDocument => clientDocument.FileUrl)
-                .HasMaxLength(500)
+                .HasMaxLength(ClientDocumentConstants.FileUrlMaxLength)
                 .IsRequired();
 
             builder.Property(clientDocument => clientDocument.Type)

@@ -29,7 +29,7 @@ namespace STM.Infrastructure.Persistence.Configurations.Users
         private static void ConfigureProperties(EntityTypeBuilder<UserSettings> builder)
         {
             builder.Property(userSettings => userSettings.Timezone)
-                .HasMaxLength(100)
+                .HasMaxLength(UserSettingsConstants.MaxTimezoneLength)
                 .IsRequired();
 
 

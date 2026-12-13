@@ -1,4 +1,4 @@
-using STM.Domain.Entities;
+using STM.Domain.Entities.Tenants;
 using STM.Domain.Exceptions;
 
 namespace STM.Domain.Tests.Unit;

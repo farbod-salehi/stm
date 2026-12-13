@@ -30,11 +30,11 @@ namespace STM.Infrastructure.Persistence.Configurations.Users
         private static void ConfigureProperties(EntityTypeBuilder<UserSession> builder)
         {
             builder.Property(userSession => userSession.DeviceId)
-                .HasMaxLength(64)
+                .HasMaxLength(UserSessionConstants.DeviceIdMaxLength)
                 .IsRequired();
 
             builder.Property(userSession => userSession.DeviceName)
-                .HasMaxLength(128);
+                .HasMaxLength(UserSessionConstants.DeviceNameMaxLength);
 
             builder.Property(userSession => userSession.CreatedAt);
 

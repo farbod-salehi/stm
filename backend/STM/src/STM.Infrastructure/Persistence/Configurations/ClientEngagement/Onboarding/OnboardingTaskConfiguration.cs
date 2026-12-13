@@ -32,7 +32,7 @@ namespace STM.Infrastructure.Persistence.Configurations.ClientEngagement.Onboard
         private static void ConfigureProperties(EntityTypeBuilder<OnboardingTask> builder)
         {
             builder.Property(onboardingTask => onboardingTask.Title)
-                .HasMaxLength(200)
+                .HasMaxLength(OnboardingTaskConstants.TitleMaxLength)
                 .IsRequired();
 
             builder.Property(onboardingTask => onboardingTask.Description);

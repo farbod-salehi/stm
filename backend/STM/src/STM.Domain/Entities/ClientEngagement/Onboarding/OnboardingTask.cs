@@ -7,10 +7,6 @@ namespace STM.Domain.Entities.ClientEngagement.Onboarding
 {
     public sealed class OnboardingTask
     {
-        private const int TitleMaxLength = 200;
-
-        private const int DescriptionMaxLength = 5000;
-
         private OnboardingTask() { /* EF Core constructor */ }
         
         public OnboardingTask(Guid proposalId, string title, string? description, int order, DateTimeOffset? dueDate)
@@ -142,7 +138,7 @@ namespace STM.Domain.Entities.ClientEngagement.Onboarding
 
             if (string.IsNullOrWhiteSpace(title))
                 errors.Add(new DomainError(DomainErrors.OnboardingTask.TitleIsRequired));
-            else if (title.Trim().Length > TitleMaxLength)
+            else if (title.Trim().Length > OnboardingTaskConstants.TitleMaxLength)
                 errors.Add(new DomainError(DomainErrors.OnboardingTask.TitleIsTooLong));
 
             return errors;
@@ -152,7 +148,7 @@ namespace STM.Domain.Entities.ClientEngagement.Onboarding
         {
             List<DomainError> errors = [];
 
-            if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > DescriptionMaxLength)
+            if (!string.IsNullOrWhiteSpace(description) && description.Trim().Length > OnboardingTaskConstants.DescriptionMaxLength)
                 errors.Add(new DomainError(DomainErrors.OnboardingTask.DescriptionIsTooLong));
 
             return errors;

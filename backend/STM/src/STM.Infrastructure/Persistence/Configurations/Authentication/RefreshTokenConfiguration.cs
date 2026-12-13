@@ -27,7 +27,7 @@ namespace STM.Infrastructure.Persistence.Configurations.Authentication
         private static void ConfigureProperties(EntityTypeBuilder<RefreshToken> builder)
         {
             builder.Property(refreshToken => refreshToken.TokenHash)
-                .HasMaxLength(256)
+                .HasMaxLength(RefreshTokenConstants.TokenHashMaxLength)
                 .IsRequired();
 
             builder.Property(refreshToken => refreshToken.ExpiresAt);
@@ -35,14 +35,14 @@ namespace STM.Infrastructure.Persistence.Configurations.Authentication
             builder.Property(refreshToken => refreshToken.CreatedAt);
 
             builder.Property(refreshToken => refreshToken.DeviceId)
-                .HasMaxLength(64)
+                .HasMaxLength(RefreshTokenConstants.DeviceIdMaxLength)
                 .IsRequired();
 
             builder.Property(refreshToken => refreshToken.IpAddress)
-                .HasMaxLength(64);
+                .HasMaxLength(RefreshTokenConstants.IpAddressMaxLength);
 
             builder.Property(refreshToken => refreshToken.UserAgent)
-                .HasMaxLength(256);
+                .HasMaxLength(RefreshTokenConstants.UserAgentMaxLength);
 
             builder.Property(refreshToken => refreshToken.RowVersion)
                 .IsRowVersion();

@@ -36,7 +36,7 @@ namespace STM.Infrastructure.Persistence.Configurations.ClientEngagement
         private static void ConfigureProperties(EntityTypeBuilder<Session> builder)
         {
             builder.Property(session => session.Title)
-                .HasMaxLength(200)
+                .HasMaxLength(SessionConstants.TitleMaxLength)
                 .IsRequired();
 
             builder.Property(session => session.Description);
@@ -51,16 +51,16 @@ namespace STM.Infrastructure.Persistence.Configurations.ClientEngagement
                 .IsRequired();
 
             builder.Property(session => session.ExternalEventId)
-                .HasMaxLength(200);
+                .HasMaxLength(SessionConstants.ExternalEventIdMaxLength);
 
             builder.Property(session => session.ReminderJobId)
-                .HasMaxLength(100);
+                .HasMaxLength(SessionConstants.ReminderJobIdMaxLength);
 
             builder.Property(session => session.MeetingUrl)
-                .HasMaxLength(500);
+                .HasMaxLength(SessionConstants.MeetingUrlMaxLength);
 
             builder.Property(session => session.Location)
-                .HasMaxLength(300);
+                .HasMaxLength(SessionConstants.LocationMaxLength);
 
             builder.Property(session => session.IsOnline);
 

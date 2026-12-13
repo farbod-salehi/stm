@@ -1,13 +1,10 @@
-﻿using STM.Domain.Exceptions;
+﻿using STM.Domain.Entities.Tenants;
+using STM.Domain.Exceptions;
 
 namespace STM.Domain.Entities.Leads
 {
     public sealed class LeadForm
     {
-        private const int TitleMaxLength = 200;
-
-        private const int DescriptionMaxLength = 500;
-
         private LeadForm() { /* EF Core constructor */ }
 
         public LeadForm(Guid tenantId, string title, string? description, string fieldsJson)
@@ -92,7 +89,7 @@ namespace STM.Domain.Entities.Leads
 
             if (string.IsNullOrWhiteSpace(title))
                 errors.Add(new DomainError(DomainErrors.LeadForm.TitleIsRequired));
-            else if (title.Length > TitleMaxLength)
+            else if (title.Length > LeadFormConstants.TitleMaxLength)
                 errors.Add(new DomainError(DomainErrors.LeadForm.TitleIsTooLong));
 
             return errors;
@@ -102,7 +99,7 @@ namespace STM.Domain.Entities.Leads
         {
             List<DomainError> errors = [];
 
-            if(!string.IsNullOrWhiteSpace(description) && description.Length > DescriptionMaxLength)
+            if(!string.IsNullOrWhiteSpace(description) && description.Length > LeadFormConstants.DescriptionMaxLength)
                 errors.Add(new DomainError(DomainErrors.LeadForm.DescriptionIsTooLong));
 
             return errors;

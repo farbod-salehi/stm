@@ -52,7 +52,7 @@ namespace STM.Infrastructure.Persistence.Configurations.Leads
             builder.Property(discoveryCall => discoveryCall.Notes);
 
             builder.Property(discoveryCall => discoveryCall.ExternalEventId).
-                HasMaxLength(200);
+                HasMaxLength(DiscoveryCallConstants.ExternalEventIdMaxLength);
 
             builder.Property(discoveryCall => discoveryCall.CreatedAt);
 

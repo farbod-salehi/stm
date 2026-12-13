@@ -30,11 +30,11 @@ namespace STM.Infrastructure.Persistence.Configurations.Leads
         private static void ConfigureProperties(EntityTypeBuilder<LeadForm> builder)
         {
             builder.Property(leadForm => leadForm.Title)
-                .HasMaxLength(200)
+                .HasMaxLength(LeadFormConstants.TitleMaxLength)
                 .IsRequired();
 
             builder.Property(leadForm => leadForm.Description)
-                .HasMaxLength(500);
+                .HasMaxLength(LeadFormConstants.DescriptionMaxLength);
 
             builder.Property(leadForm => leadForm.FieldsJson)
                 .IsRequired();

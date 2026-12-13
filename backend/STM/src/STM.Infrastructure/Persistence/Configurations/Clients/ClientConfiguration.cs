@@ -42,14 +42,14 @@ namespace STM.Infrastructure.Persistence.Configurations.Clients
         private static void ConfigureProperties(EntityTypeBuilder<Client> builder)
         {
             builder.Property(client => client.FullName)
-                .HasMaxLength(200)
+                .HasMaxLength(ClientConstants.MaxFullNameLength)
                 .IsRequired();
 
             builder.Property(client => client.Email)
                .HasMaxLength(320);
 
             builder.Property(client => client.Phone)
-               .HasMaxLength(50);
+               .HasMaxLength(ClientConstants.MaxPhoneLength);
 
             builder.Property(client => client.Status)
                 .HasConversion<string>()
@@ -57,7 +57,7 @@ namespace STM.Infrastructure.Persistence.Configurations.Clients
                 .IsRequired();
 
             builder.Property(client => client.Timezone)
-               .HasMaxLength(100)
+               .HasMaxLength(ClientConstants.MaxTimezoneLength)
                .IsRequired();
 
             builder.Property(client => client.Source)
